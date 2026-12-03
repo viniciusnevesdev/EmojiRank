@@ -1,7 +1,7 @@
 import {search,parse,explain} from './engine.mjs';
 const $=id=>document.getElementById(id);
 const quantity=$('quantity');
-function syncQuantity(){const n=Number(quantity.value);$('quantity-value').value=String(n);quantity.style.setProperty('--range-progress',((n-1)/9*100)+'%');}
+function syncQuantity(){const n=Number(quantity.value);$('quantity-value').value=String(n);quantity.parentElement.style.setProperty('--range-progress',((n-1)/9*100)+'%');}
 quantity.addEventListener('input',syncQuantity);
 syncQuantity();
 let ranking=[],shown=[],subject='';

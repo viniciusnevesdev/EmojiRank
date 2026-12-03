@@ -7,3 +7,6 @@ Catálogo piloto autoral, não é snapshot Unicode/CLDR; características Apple 
 
 ## 0.1.2 — refinamento visual
 Aurora contínua, assimétrica, sem recorte de cabeçalho; intensidade moderada, maior no escuro. Título 28px. Slider inicial 1–10, sem marcações, valor atual visível, entre campo de pesquisa e botão. Mantém padrão 10 e continuação do ranking. Parâmetros visuais provisórios; homologação PUAC e Safari pendentes.
+
+## 0.1.3
+Slider com trilho e indicador próprios neutros; input nativo transparente preserva gestos e acessibilidade. Aurora em camada independente com blur real, luz assimétrica e brilho reforçado no escuro. CSS e JS versionados. Revisão estética Safari pendente.

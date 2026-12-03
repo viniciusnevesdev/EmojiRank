@@ -18,63 +18,67 @@ input,select{
 select{text-align:center;text-align-last:center}
 .result{align-items:center}
 
-/* Aurora: campo luminoso contínuo, sem recorte no cabeçalho. */
+
+/* Aurora: camada independente, luz assimétrica e dissipação progressiva. */
 :root{
-  --aurora-amber:rgba(255,177,58,.46);
-  --aurora-orange:rgba(255,120,31,.23);
-  --aurora-pink:rgba(246,76,130,.23);
-  --aurora-violet:rgba(133,71,217,.18);
-  --aurora-blue:rgba(90,189,220,.15);
-  --aurora-low:rgba(133,71,217,.09);
-  --footer-glass:rgba(250,248,246,.87);
-  --range-track:rgba(60,40,54,.19);
+  --aurora-base:#faf8f6;
+  --aurora-warm:rgba(255,166,51,.64);
+  --aurora-rose:rgba(248,92,136,.48);
+  --aurora-purple:rgba(139,79,225,.38);
+  --aurora-cool:rgba(92,184,224,.26);
+  --aurora-lower:rgba(162,108,235,.24);
+  --aurora-softness:36px;
+  --footer-glass:rgba(250,248,246,.83);
+  --range-track:rgba(45,38,46,.19);
+  --range-fill:#373039;
   --range-thumb:#fff;
-  --range-rim:rgba(74,39,28,.16);
+  --range-rim:rgba(40,32,42,.16);
   --range-size:24px;
+  --range-thickness:5px;
 }
 @media(prefers-color-scheme:dark){:root{
-  --aurora-amber:rgba(255,169,54,.43);
-  --aurora-orange:rgba(255,111,35,.25);
-  --aurora-pink:rgba(246,76,130,.34);
-  --aurora-violet:rgba(145,78,239,.35);
-  --aurora-blue:rgba(90,189,220,.15);
-  --aurora-low:rgba(133,71,217,.20);
-  --footer-glass:rgba(23,20,25,.86);
+  --bg:#110e18;
+  --aurora-base:#110e18;
+  --aurora-warm:rgba(255,149,39,.80);
+  --aurora-rose:rgba(255,77,153,.68);
+  --aurora-purple:rgba(151,82,255,.74);
+  --aurora-cool:rgba(67,158,238,.46);
+  --aurora-lower:rgba(166,90,255,.40);
+  --aurora-softness:40px;
+  --footer-glass:rgba(17,14,24,.78);
   --range-track:rgba(255,255,255,.23);
-  --range-thumb:#f7f1f5;
-  --range-rim:rgba(255,255,255,.3);
+  --range-fill:#eee8ef;
+  --range-thumb:#fff;
+  --range-rim:rgba(255,255,255,.38);
 }}
-main{isolation:isolate}
-main::before{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(ellipse 92% 39% at 5% -4%,var(--aurora-amber) 0%,transparent 100%),
-    radial-gradient(ellipse 80% 37% at 32% 3%,var(--aurora-orange) 0%,transparent 100%),
-    radial-gradient(ellipse 75% 45% at 103% 1%,var(--aurora-pink) 0%,transparent 100%),
-    radial-gradient(ellipse 65% 48% at 108% 16%,var(--aurora-violet) 0%,transparent 100%),
-    radial-gradient(ellipse 51% 40% at -12% 42%,var(--aurora-blue) 0%,transparent 100%),
-    radial-gradient(ellipse 66% 27% at 104% 104%,var(--aurora-low) 0%,transparent 100%);
+body{background:var(--aurora-base)}
+.aurora-field{
+  position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;
 }
+.aurora-field::before{
+  content:"";position:absolute;inset:-80px;
+  background:
+    radial-gradient(ellipse 53% 33% at 18% 13%,var(--aurora-warm) 0%,transparent 100%),
+    radial-gradient(ellipse 43% 29% at 76% 8%,var(--aurora-rose) 0%,transparent 100%),
+    radial-gradient(ellipse 39% 43% at 94% 27%,var(--aurora-purple) 0%,transparent 100%),
+    radial-gradient(ellipse 27% 34% at 3% 48%,var(--aurora-cool) 0%,transparent 100%),
+    radial-gradient(ellipse 36% 25% at 91% 92%,var(--aurora-lower) 0%,transparent 100%);
+  filter:blur(var(--aurora-softness));
+}
+main{position:relative;z-index:1}
+.hero{background:transparent;color:var(--text)}
 .actions{background:var(--footer-glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .quantity-row{display:flex;align-items:center;gap:var(--space-3);min-height:var(--control);font-size:var(--type-control);font-weight:var(--weight-control)}
 .quantity-row label{flex:none}
 .quantity-row output{min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
-#quantity{
-  flex:1;min-width:0;width:100%;height:var(--control);padding:0;
-  -webkit-appearance:none;appearance:none;background:transparent;border:0;
-  border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;cursor:pointer;
-  --range-progress:100%;
-}
-#quantity::-webkit-slider-runnable-track{
-  height:6px;border-radius:999px;
-  background:linear-gradient(to right,var(--color-primary) 0 var(--range-progress),var(--range-track) var(--range-progress) 100%);
-}
-#quantity::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:var(--range-size);height:var(--range-size);
-  margin-top:calc((6px - var(--range-size))/2);border-radius:50%;background:var(--range-thumb);
-  border:1px solid var(--range-rim);box-shadow:0 2px 6px rgba(0,0,0,.18);
-}
-#quantity::-moz-range-track{height:6px;border-radius:999px;background:var(--range-track)}
-#quantity::-moz-range-progress{height:6px;border-radius:999px;background:var(--color-primary)}
-#quantity::-moz-range-thumb{width:var(--range-size);height:var(--range-size);border-radius:50%;background:var(--range-thumb);border:1px solid var(--range-rim)}
+.range-shell{position:relative;flex:1;min-width:0;height:var(--control);--range-progress:100%}
+.range-rail{position:absolute;left:calc(var(--range-size)/2);right:calc(var(--range-size)/2);top:50%;height:var(--range-thickness);transform:translateY(-50%);border-radius:999px;background:var(--range-track);pointer-events:none}
+.range-fill{height:100%;width:var(--range-progress);border-radius:inherit;background:var(--range-fill)}
+.range-knob{position:absolute;left:var(--range-progress);top:50%;transform:translate(-50%,-50%);width:var(--range-size);height:var(--range-size);border-radius:50%;background:var(--range-thumb);border:1px solid var(--range-rim);box-shadow:0 2px 5px rgba(0,0,0,.20)}
+#quantity{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;appearance:none;-webkit-appearance:none;accent-color:var(--range-fill);background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+#quantity::-webkit-slider-runnable-track{height:var(--range-thickness);background:transparent}
+#quantity::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:var(--range-size);height:var(--range-size);margin-top:calc((var(--range-thickness) - var(--range-size))/2);border:0;background:transparent}
+#quantity::-moz-range-track{height:var(--range-thickness);background:transparent}
+#quantity::-moz-range-thumb{width:var(--range-size);height:var(--range-size);border:0;background:transparent}
+.range-shell:focus-within{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--radius)}
 @media(prefers-reduced-transparency:reduce){.actions{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
