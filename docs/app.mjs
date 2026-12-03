@@ -1,5 +1,9 @@
 import {search,parse,explain} from './engine.mjs';
 const $=id=>document.getElementById(id);
+const quantity=$('quantity');
+function syncQuantity(){const n=Number(quantity.value);$('quantity-value').value=String(n);quantity.style.setProperty('--range-progress',((n-1)/9*100)+'%');}
+quantity.addEventListener('input',syncQuantity);
+syncQuantity();
 let ranking=[],shown=[],subject='';
 function msg(t){$('status').textContent=t}
 async function copy(t){try{await navigator.clipboard.writeText(t);msg('Copiado.')}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}finally{a.remove()}msg(ok?'Copiado.':'Não foi possível copiar.');}}
