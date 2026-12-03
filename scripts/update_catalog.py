@@ -50,5 +50,5 @@ meta={'emojiVersion':version,'cldrVersion':cldr,'count':len(rows),'components':l
 (docs/'official.mjs').write_bytes(payload);(docs/'UNICODE-LICENSE.txt').write_bytes(license_data);meta_path.write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
 (docs/'catalog-meta.mjs').write_text('export const catalogMeta='+json.dumps(meta,ensure_ascii=False,separators=(',',':'))+';\n')
 sw=docs/'sw.js'
-s=sw.read_text();s=re.sub(r"const CACHE='[^']+'","const CACHE='emojirank-014-"+sha(payload)[:12]+"'",s);sw.write_text(s)
+s=sw.read_text();s=re.sub(r"const CACHE='[^']+'","const CACHE='emojirank-015-"+sha(payload)[:12]+"'",s);sw.write_text(s)
 print(json.dumps(meta,ensure_ascii=False))
