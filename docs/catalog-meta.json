@@ -1,0 +1,18 @@
+{
+  "emojiVersion": "18.0",
+  "cldrVersion": "49",
+  "count": 3963,
+  "components": 9,
+  "ptNames": 3963,
+  "updated": "2026-12-03T05:45:08+00:00",
+  "emojiSourceSha256": "8f3735cda1f92a779d78af67cf86066bb1f07143dc22f2ac29394d9bc57ab21a",
+  "catalogSha256": "54180925bad55074a60429c01457de8026ffde358fa774bdbeaab56fd3f15ab3",
+  "sources": {
+    "https://www.unicode.org/Public/emoji/latest/emoji-test.txt": "8f3735cda1f92a779d78af67cf86066bb1f07143dc22f2ac29394d9bc57ab21a",
+    "https://raw.githubusercontent.com/unicode-org/cldr/release-49/common/annotations/pt.xml": "aa680b9ef75ac15843cb39cada6b7fd7f0bb1a8084bd237252bbc79fe1a8a336",
+    "https://raw.githubusercontent.com/unicode-org/cldr/release-49/common/annotationsDerived/pt.xml": "253bfeefb239a8b92d6987abc2c9ea29b254123679e30b98a4045dedd7e47ab0",
+    "https://raw.githubusercontent.com/unicode-org/cldr/release-49/common/annotations/en.xml": "14d0e9bb5003c085250df4ac7bd7ba1e26d92e74174d7a3a2f42dc16e07fb155",
+    "https://raw.githubusercontent.com/unicode-org/cldr/release-49/common/annotationsDerived/en.xml": "a4a6c1a4c341d94179cb116623c5f44c47400a5bc55da483423ef7430ecf622e",
+    "https://www.unicode.org/license.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+  }
+}
